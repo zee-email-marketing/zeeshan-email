@@ -608,6 +608,31 @@ footer a:hover{color:var(--accent)}
   text-transform:uppercase;color:var(--accent-mid);margin:0;
 }
 
+/* ---------- The Chess Store (real client) ---------- */
+.fixed-case-card.is-client{border-color:#95D5B2;background:linear-gradient(160deg,#0E2A1E 0%,#1B4332 100%)}
+.client-badge{align-self:flex-start;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;background:#95D5B2;color:#0E2A1E;padding:3px 7px;border-radius:999px;font-weight:600}
+.chess-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 4px}
+.chess-stat{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--surface-2)}
+.chess-stat strong{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--accent);font-weight:400}
+.chess-stat span{display:block;font-size:13px;color:var(--ink);margin-top:8px;font-weight:500}
+.chess-stat em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
+.chess-find{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.chess-find:first-of-type{border-top:0}
+.chess-num{font-family:var(--mono);font-size:12px;color:var(--accent-mid);padding-top:2px}
+.chess-find strong{display:block;font-size:15px;margin-bottom:6px}
+.chess-find p{font-size:14px;line-height:1.6;margin:0 0 8px;color:var(--muted)}
+.chess-find p.chess-fix{color:var(--ink);background:var(--accent-soft);border-left:3px solid var(--accent-mid);padding:8px 12px;border-radius:0 6px 6px 0;margin:0}
+.chess-bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:12px 0 6px;font-family:var(--mono);font-size:11px}
+.chess-bar div{display:flex;align-items:center;padding:0 10px;color:#fff;white-space:nowrap}
+.chess-legend{font-size:12px;color:var(--muted);margin:0}
+.chess-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.chess-mail{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);transition:transform .2s,box-shadow .2s}
+.chess-mail:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(14,42,30,.12)}
+.chess-mail img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:var(--surface-2)}
+.chess-mail span{display:block;font-size:12.5px;font-weight:500;padding:9px 10px 2px;line-height:1.35}
+.chess-mail em{display:block;font-style:normal;font-size:11px;color:var(--muted);padding:0 10px 10px;line-height:1.35}
+@media(max-width:620px){.chess-gallery,.chess-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.chess-stat{padding:12px}.chess-stat strong{font-size:26px}}
+
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
 /* ---------- fixed showcase cards ---------- */
@@ -781,6 +806,7 @@ footer a:hover{color:var(--accent)}
       <div class="nav-item">
         <button class="nav-link-trigger" type="button">Case studies</button>
         <div class="nav-dropdown">
+          <a href="#cases" onclick="event.preventDefault();show('chess')">The Chess Store (client)</a>
           <a href="#winback" onclick="event.preventDefault();show('winback')">Winback flow</a>
           <a href="#cases" onclick="event.preventDefault();show('segmentation')">Retention Audit</a>
           <a href="#cases" onclick="event.preventDefault();show('cadence')">Send Calendar</a>
@@ -816,6 +842,13 @@ footer a:hover{color:var(--accent)}
 
       <div class="case-showcase" aria-label="Project cards showcase">
         <div class="case-grid">
+          <article class="fixed-case-card is-client" data-case="chess" tabindex="0">
+            <span class="client-badge">Real client</span>
+            <span class="case-card-tag">Client audit &middot; Klaviyo</span>
+            <h3>The Chess Store</h3>
+            <p>90-day Klaviyo audit of a US chess retailer: where email revenue really comes from, and what to fix before BFCM.</p>
+            <button class="case-card-btn" type="button">Click here to deep dive with screenshots</button>
+          </article>
           <article class="fixed-case-card" data-case="segmentation" tabindex="0">
             <span class="case-card-tag">Strategy</span>
             <h3>Retention Audit</h3>
@@ -1071,6 +1104,65 @@ footer a:hover{color:var(--accent)}
 </section>
 
 <!-- WINBACK MODAL -->
+<div class="cs-modal" id="m-chess">
+  <div class="cs-backdrop" data-close></div>
+  <div class="cs-panel" role="dialog" aria-modal="true" aria-labelledby="t-chess" style="max-width:860px">
+    <div class="cs-panel-head">
+      <button class="cs-close" data-close aria-label="Close">&#215;</button>
+      <div class="cs-panel-niche">Client work &middot; Retention audit &middot; Klaviyo</div>
+      <h3 class="cs-panel-title" id="t-chess">The Chess Store: finding where the email revenue really comes from</h3>
+      <p class="cs-panel-client">The Chess Store &middot; US specialty retailer since 1999 &middot; Email + SMS</p>
+    </div>
+    <div class="cs-panel-body">
+      <p class="lede" style="font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 20px">A 90-day audit of a live Klaviyo account ahead of Black Friday. I went through every flow, campaign, form and deliverability report, then turned it into a prioritised fix list. The short version: the flows carry the account, a handful of emails do most of the work, and the campaign calendar was quietly putting deliverability at risk right before the biggest week of the year.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px">
+        <div style="background:var(--ground);padding:14px"><span style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Client</span><strong style="font-size:14px;font-weight:500">The Chess Store</strong></div><div style="background:var(--ground);padding:14px"><span style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Niche</span><strong style="font-size:14px;font-weight:500">Hobby &amp; games retail</strong></div><div style="background:var(--ground);padding:14px"><span style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Platform</span><strong style="font-size:14px;font-weight:500">Klaviyo + BigCommerce</strong></div><div style="background:var(--ground);padding:14px"><span style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Window</span><strong style="font-size:14px;font-weight:500">90 days, Aug&ndash;Nov 2026</strong></div><div style="background:var(--ground);padding:14px"><span style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:4px">My role</span><strong style="font-size:14px;font-weight:500">Audit &amp; strategy</strong></div>
+      </div>
+
+      <div class="note" style="margin-bottom:24px">
+        <p><strong>On scope, plainly.</strong> This was a read-only audit: I measured and documented, and nothing in the account was edited or sent. Results are shown as percentages only, and the client is named with permission. The emails below are the brand&rsquo;s campaigns that I reviewed, not my designs.</p>
+      </div>
+
+      <div class="cs-block">
+        <h4>The account at a glance</h4>
+        <div class="chess-stats">
+          <div class="chess-stat"><strong>16.8%</strong><span>of total store revenue</span><em>came from Klaviyo email + SMS</em></div>
+          <div class="chess-stat"><strong>+36%</strong><span>attributed revenue</span><em>vs. the same period last year</em></div>
+          <div class="chess-stat"><strong>83%</strong><span>of that revenue</span><em>came from automated flows</em></div>
+          <div class="chess-stat"><strong>+39%</strong><span>flow revenue growth</span><em>year over year</em></div>
+        </div>
+      </div>
+
+      <div class="cs-block">
+        <h4>Flows vs. campaigns</h4>
+        <div class="chess-bar"><div style="width:83%;background:var(--accent)">Flows 83%</div><div style="width:17%;background:var(--accent-mid);justify-content:center">17%</div></div>
+        <p class="chess-legend">Share of Klaviyo-attributed revenue over 90 days. Campaigns are the smaller slice, yet they drove most of the sending volume (and the deliverability risk).</p>
+      </div>
+
+      <div class="cs-block">
+        <h4>What I found &mdash; and what I&rsquo;d fix first</h4>
+        <div class="chess-find"><span class="chess-num">01</span><div><strong>One welcome email earns ~78% of the welcome flow</strong><p>The first welcome email opens at 49% with a 9.3% click rate. Emails 2&ndash;4 drop to 2&ndash;3% clicks, and the number of people skipped grows by roughly a third from step 1 to step 4, so a growing share of new subscribers never sees the later emails.</p><p class="chess-fix"><b>What I recommended:</b> Treat E1 as the hero: test the offer and layout there first, then review the skip filters and Smart Sending so the rest of the series actually reaches people.</p></div></div>
+        <div class="chess-find"><span class="chess-num">02</span><div><strong>Plain text beat designed HTML</strong><p>The single best-earning campaign of the quarter was a plain-text sale email, and another plain-text send had the highest open rate in October. Heavily designed promos did not out-earn them.</p><p class="chess-fix"><b>What I recommended:</b> Use plain text for deadline and last-chance sends in BFCM week, and keep HTML for launches and product storytelling.</p></div></div>
+        <div class="chess-find"><span class="chess-num">03</span><div><strong>Click rate is not revenue</strong><p>The launch with the best click rate of the quarter (2.21%) earned only about 13% of what the top plain-text email earned. Clicks were being read as success when they weren&rsquo;t turning into orders.</p><p class="chess-fix"><b>What I recommended:</b> Report campaigns on revenue per recipient and placed orders, not opens or clicks alone.</p></div></div>
+        <div class="chess-find"><span class="chess-num">04</span><div><strong>Cadence was putting deliverability at risk</strong><p>About 45 sends in 90 days, near daily in sale weeks, to overlapping engaged segments. Spam complaints reached 0.052% for the period (Klaviyo rates this &ldquo;poor&rdquo;), with Yahoo/AOL the weakest inboxes, and unsubscribes doubled year over year.</p><p class="chess-fix"><b>What I recommended:</b> Send promo blasts to the most-engaged segment only before Black Friday, slow down for Yahoo/AOL, and keep complaints under 0.05%.</p></div></div>
+        <div class="chess-find"><span class="chess-num">05</span><div><strong>Two flows were live but silent, and checkout recovery dropped</strong><p>A cross-sell and a winback flow showed thousands of people queued but nothing sending. Checkout-abandonment revenue fell 75% vs. the previous period and site-abandonment 58%.</p><p class="chess-fix"><b>What I recommended:</b> Debug the delay, filter and Smart Sending settings on the stuck flows before BFCM, and investigate the checkout drop at flow level (volume vs. conversion).</p></div></div>
+        <div class="chess-find"><span class="chess-num">06</span><div><strong>The details count too</strong><p>The welcome copy says &ldquo;25 years&rdquo; but the store was founded in 1999 (about 27 years). Small, but it is the founder&rsquo;s own story in the first email every new subscriber reads.</p><p class="chess-fix"><b>What I recommended:</b> Update the copy and image text in E1 and E4.</p></div></div>
+      </div>
+
+      <div class="cs-block">
+        <h4>What was already working</h4>
+        <p style="font-size:14px;line-height:1.6;color:var(--muted);margin:8px 0 0">The welcome series is the biggest earner; abandoned cart is the strongest per recipient; the first browse-abandonment email (with no discount) drives about 65% of that flow; and the sign-up pop-ups convert at 3&ndash;4%. The plan protects these rather than rebuilding them.</p>
+      </div>
+
+      <div class="cs-block">
+        <h4>Campaigns I reviewed <span style="font-weight:400;color:var(--faint);font-size:12px">&middot; click any email to see it full length</span></h4>
+        <div class="chess-gallery"><a class="chess-mail" href="cs-12jul.webp" target="_blank" rel="noopener"><img src="cs-12jul-thumb.webp" alt="The Chess Store email: Chess Day sale" loading="lazy"><span>Chess Day sale</span><em>10% code for International Chess Day</em></a><a class="chess-mail" href="cs-19jul.webp" target="_blank" rel="noopener"><img src="cs-19jul-thumb.webp" alt="The Chess Store email: Chess club scorebooks" loading="lazy"><span>Chess club scorebooks</span><em>Product spotlight for club players</em></a><a class="chess-mail" href="cs-31jul.webp" target="_blank" rel="noopener"><img src="cs-31jul-thumb.webp" alt="The Chess Store email: Sets for schools &amp; clubs" loading="lazy"><span>Sets for schools &amp; clubs</span><em>Durability-led message to bulk buyers</em></a><a class="chess-mail" href="cs-15sep.webp" target="_blank" rel="noopener"><img src="cs-15sep-thumb.webp" alt="The Chess Store email: &ldquo;We miss having you at the board&rdquo;" loading="lazy"><span>&ldquo;We miss having you at the board&rdquo;</span><em>Re-engagement + 5 marks of quality</em></a><a class="chess-mail" href="cs-24sep.webp" target="_blank" rel="noopener"><img src="cs-24sep-thumb.webp" alt="The Chess Store email: The Chess Outlet" loading="lazy"><span>The Chess Outlet</span><em>Clearance / outlet launch</em></a><a class="chess-mail" href="cs-10oct.webp" target="_blank" rel="noopener"><img src="cs-10oct-thumb.webp" alt="The Chess Store email: Fall opening sale" loading="lazy"><span>Fall opening sale</span><em>Seasonal sale with code</em></a><a class="chess-mail" href="cs-21nov.webp" target="_blank" rel="noopener"><img src="cs-21nov-thumb.webp" alt="The Chess Store email: Last call before Thanksgiving" loading="lazy"><span>Last call before Thanksgiving</span><em>Deadline send, Black Friday code</em></a><a class="chess-mail" href="cs-24nov.webp" target="_blank" rel="noopener"><img src="cs-24nov-thumb.webp" alt="The Chess Store email: Early access: 20% off" loading="lazy"><span>Early access: 20% off</span><em>Early access for subscribers</em></a><a class="chess-mail" href="cs-30nov.webp" target="_blank" rel="noopener"><img src="cs-30nov-thumb.webp" alt="The Chess Store email: Cyber Monday: final move" loading="lazy"><span>Cyber Monday: final move</span><em>Last-chance close of BFCM</em></a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="cs-modal" id="m-winback">
   <div class="cs-backdrop" data-close></div>
   <div class="cs-panel" role="dialog" aria-modal="true" aria-labelledby="t-winback" style="max-width:800px">
