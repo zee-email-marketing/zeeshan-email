@@ -54,7 +54,7 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .chip b{color:var(--ink)}
 .stack{position:relative;height:560px}
 .stack .card{position:absolute;width:250px;height:440px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(17,35,26,.35),0 0 0 1px rgba(0,0,0,.05)}
-.stack .card img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stack .card img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .45s}
 .stack .c1{left:2%;top:70px;transform:rotate(-8deg);animation:float1 7s ease-in-out infinite}
 .stack .c2{left:31%;top:10px;z-index:2;transform:rotate(2deg);animation:float2 8s ease-in-out infinite}
 .stack .c3{right:0;top:100px;transform:rotate(9deg);animation:float1 9s ease-in-out infinite reverse}
@@ -507,6 +507,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest(".x")){e.target.closest("dialog").close();return;}
   if(e.target.tagName==="DIALOG"){e.target.close();}
 });
+const HERO=["hys-grandparents.webp","au-which-fits.webp","ht-early-access.webp","tf-plates.webp","cs-30nov.webp","bg-nov16.webp","hys-gift-bundles.webp","ht-black-friday.webp","tf-napkins.webp","au-whats-in-box.webp","cs-21nov.webp","hys-veteran.webp","ht-reviews.webp","tf-sabi.webp","au-omni3.webp","ht-cyber-monday.webp","tf-bookends.webp","cs-24nov.webp"];const hc=[...document.querySelectorAll(".stack .card img")];let hi=0;if(!reduce&&hc.length){setInterval(()=>{const c=hc[hi%hc.length],src=HERO[hi%HERO.length];hi++;const pre=new Image();pre.onload=()=>{c.style.opacity=0;setTimeout(()=>{c.src=src;c.style.opacity=1;},450);};pre.src=src;},2200);}
 document.getElementById("yr").textContent=new Date().getFullYear();
 fetch("Zeeshan-Alam-CV.pdf",{method:"HEAD"}).then(r=>{if(!r.ok)document.querySelectorAll('a[href="Zeeshan-Alam-CV.pdf"]').forEach(a=>a.remove());}).catch(()=>{});
 </script>
