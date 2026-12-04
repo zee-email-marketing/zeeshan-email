@@ -212,7 +212,10 @@ td.g{color:#18703f;font-weight:600}
 .cl:hover,.cl:focus-visible{transform:scale(1.06);box-shadow:0 26px 50px -22px rgba(17,35,26,.45);border-color:var(--forest2);z-index:2}
 .cl .cat{font-size:10.5px;color:var(--muted);letter-spacing:.04em}.cl .bn{font-weight:600;font-size:16px}
 .cl .k{font-family:"Instrument Serif",serif;font-size:46px;line-height:1;color:var(--forest2);margin-top:6px}
-.cl .d{font-size:13px;color:var(--muted);line-height:1.4}.cl .go{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--forest2)}
+.cl .d{font-size:13px;color:var(--muted);line-height:1.4}.cl .go{margin-top:auto;padding-top:8px;font-size:12px;font-weight:600;color:var(--forest2)}
+.cl{height:250px;min-height:0}.cl .clin{display:flex;flex-direction:column;gap:6px;overflow-y:auto;flex:1;min-height:0;padding-right:4px;scrollbar-width:thin}
+.cl .mk{display:flex;flex-direction:column;gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.cl .mk span{font-size:12.5px;color:var(--muted);line-height:1.35}.cl .mk b{color:var(--ink)}
+@media(hover:none){.cl{height:auto}.cl .clin{overflow:visible}}
 .cl.note{cursor:default;background:var(--forest);color:var(--paper);border-color:var(--forest)}.cl.note:hover{transform:none;box-shadow:none}
 .cl.note p{font-size:13.5px;color:#c9d6cd}.cl.note .cat{color:var(--mint)}
 @media(max-width:1000px){.clients{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.clients{grid-template-columns:1fr}}
@@ -250,7 +253,7 @@ window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="I
 <header class="hero" id="top"><div class="wrap">
   <div>
     <span class="mono eyebrow">Email + SMS retention · Klaviyo · US DTC</span>
-    <h1>I run Klaviyo for DTC brands, <em>at agency scale.</em></h1>
+    <h1>Klaviyo strategist. <em>Seven brands, one calendar.</em></h1>
     <p class="sub">I'm a <b>Marketing Strategist at RetainIQ</b>, a Klaviyo Gold Master Partner agency. I run Klaviyo email and SMS for <b>7 US DTC brands</b>: campaign calendars, flows, segments, deliverability and the monthly numbers that tell us what to do next.</p>
     <div class="cta">
       <a class="btn dark" href="#results">See the results →</a>
@@ -308,7 +311,7 @@ window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="I
   <h2 class="title reveal">Seven brands. <em>Real numbers.</em></h2>
   <p class="lead reveal">Every account I run at RetainIQ. Hover a card, then click it for the full story: where it started, what we changed, the numbers and the proof.</p>
   <div class="clients" id="clients"></div>
-  <p class="fine">Klaviyo-attributed revenue (last touch), read from each Klaviyo account. Months of different length are compared per day. Team results at RetainIQ on accounts where I am the strategist; product launches and offers belong to the clients.</p>
+  <p class="fine">Klaviyo-attributed revenue (last touch), read from each Klaviyo account. Months of different length are compared per day. Team results at RetainIQ on accounts where I am the strategist.</p>
 </div></section>
 
 <section id="voices" data-hide style="background:var(--paper2)"><div class="wrap">
@@ -382,7 +385,7 @@ window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="I
 <section class="contact" id="contact"><div class="wrap">
   <span class="mono eyebrow" style="color:#8d928b">Contact</span>
   <h2 class="title">Have a list to grow? <em>Let's talk.</em></h2>
-  <p class="lead">Open to email, SMS and retention roles with DTC brands and agencies. Remote from India, already working with US teams every day.</p>
+  <p class="lead">Remote from India, working with US teams every day.</p>
   <div class="row2">
     <a class="btn dark" href="mailto:alam9763@gmail.com">alam9763@gmail.com</a>
     <a class="btn" href="tel:+919832128468">+91 98321 28468</a>
@@ -432,49 +435,42 @@ const BR=[
  start:"Deliverability score 29 (Poor), bot sign-ups in the list, store revenue below last year and campaigns making only $10K a month.",
  did:["Omni 3 launch tiered by engagement recency, with non-opener resends and a 3-email drip","Customer-only sends: 4.78% click on 12 Oct, the best of the period","BF26 and CM26 tiers built on human (bot-filtered) opens and clicks; SMS only to verified clickers","Bot Quarantine flows and fake-domain exclusions on every newsletter","Warm-up pools before BFCM, with a plain-text rep note clicking 6-7%","Welcome and Text ASAP flow fixes; Welcome Extension emails 5 to 8 live"],
  best:[["BF26 Email 2 (engaged day-1 tier)","$15,379 · 11 orders"],["12 Oct re-engagement, customers","$10,226 · 4.78% click"],["Veterans Day thank-you","$8,431"],["BF26 personal note, plain text","$6.61 per email"]],
- honest:"Store revenue is still below 2025 (Nov -15.5%). Deliverability rose to 39 but is still Poor, and SMS unsubscribes are high (1.95%). The Omni 3 launch and BFCM offers are the client's, so they drive part of the lift.",
  flow:"Welcome or Checkout flow"},
 {id:"ht",name:"Highland Tactical",cat:"Tactical outdoor gear · Shopify",big:"+99%",bigd:"attributed revenue, Oct vs Sep",
  kpis:[["+192%","flow revenue, Oct vs Sep"],["3.2x","revenue per email delivered"],["44 → 70","deliverability score, Poor to Fair"],["1.79% → 0.22%","bounce rate (30 days)"],["4,116 → 80","bot emails from the checkout flow"],["8.8% → 34.6%","share of store revenue (Oct)"]],
  start:"Fake checkout profiles flooded the checkout flow, deliverability fell to Poor (about 45) and only 8.8% of store revenue came from email.",
  did:["Built a Checkout Bots segment (4,086 profiles) and excluded it everywhere","Added viewed-product and no-bounce-in-45-days filters to the checkout flow","Moved campaigns to Engaged 180 + checkout starters, with buyers, bots and bounces excluded","Win-back to the unengaged before BFCM: 77 clicked back in, 175 dead addresses bounced out","Plain-text sends and an A/B test on statement vs emoji subject lines"],
  best:[["31 Oct plain-text early-access note","2.03% click, best of the quarter"],["23 Nov Early Access (285 VIPs + checkout starters)","$0.23 per recipient, about 10x a normal send"],["6 Nov Gifts They'll Actually Use","65.5% open, 76 clickers"],["Welcome flow","9 → 17 orders, Sep to Nov"]],
- honest:"Store revenue was 15-17% below 2025. Campaign revenue dipped in October before recovering, and SMS revenue is still $0.",
  flow:"Checkout flow with the bot filter"},
 {id:"tf",name:"Tortuga Forma",cat:"Handmade home design · Shopify",big:"3.8x",bigd:"welcome flow revenue, Sep to Nov",
  kpis:[["1.43% → 0.21%","email bounce rate (-85%)"],["48 → 76","deliverability score, Poor to Good"],["+46%","attributed revenue, Nov vs Sep"],["0.44% → 1.1%","sign-up form submit rate"],["60.7% → 0%","checkout flow bounce"],["17% fewer","emails sent for more revenue"]],
  start:"Bots filled the checkout flow (60.7% bounce), an old non-buyer list was mailed in cold batches, and the pop-up converted under 0.5%.",
  did:["20-minute wait + 'viewed a product in 3 days' split in the checkout flow","Bounced Suppress and Potential Bots segments excluded from every send","Stopped the cold non-buyer batches completely","New two-step sign-up form with a clear first-order gift","Small, hand-picked audiences and honest scarcity for campaigns","Founder letter sent with Reputation Repair to protect the inbox"],
  best:[["19 Oct 'The last of Kaolin' (discontinued line)","$0.29 per recipient, 16x the November average"],["3 Nov founder letter","2.10% click, best of the quarter"],["Welcome Email 1","11.1% of recipients ordered"],["BFCM week welcome flow","$16.79 per recipient"]],
- honest:"Account click rate is flat at about 0.87%. Unsubscribes rose to 0.80% in November, and the browse and cart flows still earn $0: the next lever.",
  flow:"Checkout flow with the viewed-product split"},
 {id:"hys",name:"Hear Your Story",cat:"Guided journals and gifts · Shopify",big:"2x",bigd:"email-attributed revenue, Nov vs Sep",
  kpis:[["$932 → $1,885","email-attributed revenue"],["11x","campaign revenue ($31 → $350)"],["$0 → $202","browse flow revenue"],["44 → 61","deliverability score (67 last 30 days)"],["+124%","new email subscribers"],["6.77%","mobile pop-up conversion, BF week (Excellent)"]],
  start:"Deliverability 44 (Poor), 'engaged' segments built on Apple-inflated opens, a browse flow with no sales and about 25 pop-up sign-ups a month.",
  did:["Every campaign excludes the highly unengaged, hard bounces and repeat soft bounces","Rebuilt 'engaged' on site activity (ACTIVE 90D, cart and checkout 60D), not opens","New mobile and desktop pop-ups: 15% off + a gift","Short 3-email welcome: brand, social proof, gift","Cyber Monday sent to fewer, warmer people and became the best campaign of the quarter"],
  best:[["Welcome Email 1","34.3% of recipients placed an order (90 days)"],["Cyber Monday","best campaign of the quarter, by sending less"],["Browse flow","4 orders in November, +274% on October"],["Spam complaints","0.06% → 0.01%"]],
- honest:"Black Friday made $0 to a wide audience; Cyber Monday fixed it. Email's share of store revenue fell to 1.69% because store sales grew 148% through TikTok Shop and Faire.",
  flow:"Welcome flow (3 emails)"},
 {id:"bg",name:"Bargoose",cat:"Home textiles and bedding · Shopify",big:"+224%",bigd:"campaign revenue, Oct vs Sep",
  kpis:[["+22.6%","attributed revenue, Oct vs Sep"],["-91%","bounce rate after bot clean-up"],["44.6%","open rate (+61.7%)"],["1.11% → 1.52%","click rate, Oct to Nov"],["2.11% → 2.84%","pop-up submit rate (30 days)"],["61% · 15.7%","Welcome Email 1 open and click"]],
  start:"Bot checkouts inflated flow entries, bounce ran at 24% over 90 days and 12 of 18 campaigns earned nothing.",
  did:["Bot Checkouts suppress (10.8K) and Potential Bots (1.08K) segments","Campaigns moved to Engaged RIQ 365 and Engaged 90 segments","Checkout flow review with the viewed-product split","Black Friday planned for engaged segments first, with a Never Engaged clean-up"],
  best:[["Welcome flow","about $7.9K in 90 days"],["Welcome Email 1","$7.3K, 61% open"],["Cart new-user email","3.9% placed-order rate"],["Thank-you flow","55% open, 8% click (Excellent)"]],
- honest:"Deliverability is still Poor, unsubscribes rose to 1.27%, and November (partial month) dipped. Campaigns remain the weak channel.",
  flow:"Checkout flow with the viewed-product split"},
 {id:"ced",name:"Compete Every Day",cat:"Faith-based apparel · Shopify",big:"2.8x",bigd:"welcome revenue per subscriber",
  kpis:[["$0.26 → $0.74","welcome revenue per recipient"],["2.5x","checkout recovery per recipient"],["+18%","attributed revenue per day, Nov vs Sep"],["9.46%","VIP early-access click rate"],["0.82%","Black Friday teaser click, best since August"],["0.20% · 0.006%","bounce and spam, last 30 days"]],
  start:"A thin welcome series, no live cart flow and campaign clicks rated Poor against apparel peers.",
  did:["Rebuilt the welcome series, ending with a founder plain-text email","Launched the cart flow on 4 Oct with a founder plain-text code email","VIP early access before Black Friday","Engagement segments that ignore Apple privacy opens and bot clicks","BF sends excluded bounced, spam, never-open and VIP segments"],
  best:[["23 Nov VIP early access","9.46% click, about 15x the mass send per recipient"],["17 Nov 'No noise. Just the drop.'","0.82% click, no discount"],["Checkout past-buyer Email 2","$1.72 per recipient"],["Welcome flow, last 30 days","+409.5% revenue"]],
- honest:"October dipped while the cart flow ramped up. Browse is -58%, campaign click is still Poor (0.56%), and new subscribers fell 34.8% before the new pop-up.",
  flow:"Welcome or Cart flow"},
 {id:"cs",name:"The Chess Store",cat:"Chess sets · BigCommerce",big:"16.8%",bigd:"of store revenue from Klaviyo, +36% YoY",
  kpis:[["$63.5K","Klaviyo-attributed revenue, 90 days"],["83%","of email revenue from flows"],["$12.1K","welcome flow, last 30 days"],["$2.80","cart flow revenue per recipient"],["70 (+11)","deliverability score, Fair, no alerts"],["3-4%","pop-up submit rate"]],
  start:"About 45 sends in 90 days to overlapping segments, Yahoo/AOL complaints rising and two flows live but not sending.",
  did:["90-day audit before Black Friday: flows, campaigns, segments, deliverability","Promo blasts limited to Most Engaged 45, with Yahoo/AOL caution","Plain-text deadline sends, the account's best format","Found why Cross-sell and Win-back queued but never sent","Black Friday, Thanksgiving and Cyber Monday campaigns"],
  best:[["31 Aug plain-text sale","$2,220, #1 campaign"],["18 Nov Black Friday early access","$1,384, #2 campaign"],["24 Sep chess outlet","1.31% click, $931"],["Welcome Email 1","$23.5K over 90 days"]],
- honest:"Checkout flow revenue fell 75% in the last 30 days and SMS barely converts ($131 in 90 days). Fixes were in progress at capture.",
  flow:"Abandoned cart or checkout flow"}
 ];
 const SLOTS=[["home","Klaviyo analytics: Home / business performance","Klaviyo Home, Nov vs Sep (or Business review dashboard)"],["flow","Flow structure","FLOW"],["hiro","Hiro Analytics or Klaviyo dashboard","Hiro cohort / LTV, or a Klaviyo dashboard card"],["deliv","Deliverability score","Klaviyo Deliverability page, last 30 days"]];
@@ -483,17 +479,16 @@ function slot(file,cap,need,cls){return `<div class="proof-slot ${cls||""}" data
 const SHOW_EMPTY=location.protocol==="file:"||/edit/.test(location.search);
 function hydrate(root){if(!SHOW_EMPTY)root.querySelectorAll("[data-hide]").forEach(h=>h.style.display="none");root.querySelectorAll(".proof-slot:not(.done)").forEach(el=>{el.classList.add("done");const f=el.dataset.file,cap=el.dataset.cap;if(!SHOW_EMPTY)el.style.display="none";
   el.innerHTML=`<b>Add: ${cap}</b><span>${el.dataset.need}</span><code>${f}</code>`;
-  const im=new Image();im.onload=()=>{el.style.display="";const h=el.closest("[data-hide]");if(h)h.style.display="";el.classList.add("has");el.innerHTML=`<button data-lb="${f}" data-cap="${cap}"><img src="${f}" alt="${cap}"></button>`;};im.src=f;});}
-document.getElementById("clients").innerHTML=BR.map(b=>`<button class="cl reveal" data-brand="${b.id}"><span class="cat mono">${b.cat}</span><span class="bn">${b.name}</span><span class="k">${b.big}</span><span class="d">${b.bigd}</span><span class="go">Open the case →</span></button>`).join("")+`<div class="cl note"><span class="cat mono">How to read</span><p>All revenue is Klaviyo-attributed: credit, not proof of extra sales. I judge on clicks, orders, revenue per recipient and bounce, not open rate.</p></div>`;
+  const tries=[f,f.replace(/\.webp$/,".png"),f.replace(/\.webp$/,".jpg")];let ti=0;const im=new Image();im.onerror=()=>{if(++ti<tries.length)im.src=tries[ti];};im.onload=()=>{const f=tries[ti];el.style.display="";const h=el.closest("[data-hide]");if(h)h.style.display="";el.classList.add("has");el.innerHTML=`<button data-lb="${f}" data-cap="${cap}"><img src="${f}" alt="${cap}"></button>`;};im.src=f;});}
+document.getElementById("clients").innerHTML=BR.map(b=>`<button class="cl reveal" data-brand="${b.id}"><span class="clin"><span class="cat mono">${b.cat}</span><span class="bn">${b.name}</span><span class="k">${b.big}</span><span class="d">${b.bigd}</span><span class="mk">${b.kpis.map(k=>`<span><b>${k[0]}</b> ${k[1]}</span>`).join("")}</span></span><span class="go">Scroll for more · click to open →</span></button>`).join("")+`<div class="cl note"><span class="cat mono">How to read</span><p>All revenue is Klaviyo-attributed. I judge every account on clicks, orders, revenue per recipient and deliverability, not on open rate alone.</p></div>`;
 function openBrand(id){const b=BR.find(x=>x.id===id);if(!b)return;const d=document.getElementById("bm");
   d.querySelector(".bmw").innerHTML=`<span class="mono eyebrow">${b.cat} · RetainIQ · Sep to Nov 2026</span>
   <h2>${b.name} <span class="bbig">${b.big}</span></h2><p class="bsub">${b.bigd}. My role: strategist (calendar, segments, flows, QA, reporting).</p>
   <div class="bk">${b.kpis.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
-  <div class="b2"><div><h4>Where it started</h4><p>${b.start}</p></div><div><h4>What we changed</h4><ul>${b.did.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+  <div class="b2"><div><h4>Starting point</h4><p>${b.start}</p></div><div><h4>What we changed</h4><ul>${b.did.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
   <h4>Best results</h4><div class="bb">${b.best.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>
   <div data-hide><h4>Proof</h4><div class="bp">${SLOTS.map(s=>slot(`${b.id}-${s[0]}.webp`,`${b.name} · ${s[1]}`,s[2]==="FLOW"?b.flow+": Klaviyo flow canvas screenshot":s[2])).join("")}</div>
-  ${slot(`${b.id}-testimonial.webp`,`${b.name} · client appreciation`,"Client message (WhatsApp, Slack or email): screenshot with names and numbers blurred","wide")}</div>
-  <div class="bh"><b>Honest notes.</b> ${b.honest}</div>`;
+  ${slot(`${b.id}-testimonial.webp`,`${b.name} · client appreciation`,"Client message (WhatsApp, Slack or email): screenshot with names and numbers blurred","wide")}</div>`;
   hydrate(d);d.showModal();d.querySelector(".bmw").scrollTop=0;}
 hydrate(document.body);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
@@ -506,7 +501,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest(".x")){e.target.closest("dialog").close();return;}
   if(e.target.tagName==="DIALOG"){e.target.close();}
 });
-const HERO=["hys-grandparents.webp","au-which-fits.webp","ht-early-access.webp","tf-plates.webp","cs-30nov.webp","bg-nov16.webp","hys-gift-bundles.webp","ht-black-friday.webp","tf-napkins.webp","au-whats-in-box.webp","cs-21nov.webp","hys-veteran.webp","ht-reviews.webp","tf-sabi.webp","au-omni3.webp","ht-cyber-monday.webp","tf-bookends.webp","cs-24nov.webp"];const hc=[...document.querySelectorAll(".stack .card img")];let hi=0;if(!reduce&&hc.length){setInterval(()=>{const c=hc[hi%hc.length],src=HERO[hi%HERO.length];hi++;const pre=new Image();pre.onload=()=>{c.style.opacity=0;setTimeout(()=>{c.src=src;c.style.opacity=1;},450);};pre.src=src;},2200);}
+const HERO=["hys-grandparents.webp","ht-early-access.webp","tf-plates.webp","cs-30nov.webp","bg-nov16.webp","hys-gift-bundles.webp","ht-black-friday.webp","tf-napkins.webp","au-whats-in-box.webp","cs-21nov.webp","hys-veteran.webp","ht-reviews.webp","tf-sabi.webp","au-omni3.webp","ht-cyber-monday.webp","tf-bookends.webp","cs-24nov.webp"];const hc=[...document.querySelectorAll(".stack .card img")];let hi=0;if(!reduce&&hc.length){setInterval(()=>{const c=hc[hi%hc.length],src=HERO[hi%HERO.length];hi++;const pre=new Image();pre.onload=()=>{c.style.opacity=0;setTimeout(()=>{c.src=src;c.style.opacity=1;},450);};pre.src=src;},2200);}
 document.getElementById("yr").textContent=new Date().getFullYear();
 fetch("Zee-Retain-CV.pdf",{method:"HEAD"}).then(r=>{if(!r.ok)document.querySelectorAll('a[href="Zee-Retain-CV.pdf"]').forEach(a=>a.remove());}).catch(()=>{});
 </script>
