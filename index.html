@@ -228,6 +228,7 @@ dialog.bm{width:70vw;height:70vh;max-width:none;max-height:none;margin:auto}
 .b2{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}.b2 p,.b2 li{font-size:14px;color:var(--muted)}.b2 ul{margin-left:18px}
 .bb{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.bb div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.bb b{color:var(--forest2);text-align:right}
 .bp{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.bfull{margin-left:18px;font-size:14px;color:var(--muted)}
 .bh{margin-top:20px;background:var(--paper2);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted)}
 .proof-slot{border:2px dashed #d64545;background:#fdeeee;color:#b3261e;border-radius:12px;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;padding:14px;font-size:12.5px}
 .proof-slot b{font-size:13.5px}.proof-slot code{font-size:11px;background:#fff;padding:2px 6px;border-radius:6px;margin-top:4px}
@@ -235,6 +236,28 @@ dialog.bm{width:70vw;height:70vh;max-width:none;max-height:none;margin:auto}
 .proof-slot.has{border:1px solid var(--line);background:#fff;padding:0;overflow:hidden;min-height:0}.proof-slot.has button{border:0;padding:0;background:none;cursor:zoom-in;width:100%}.proof-slot.has img{width:100%;display:block}
 .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}.voices .proof-slot{min-height:220px}
 @media(max-width:900px){.voices,.b2,.bb,.bp{grid-template-columns:1fr}dialog.bm{width:94vw;height:86vh}.bmw{padding:26px 20px}}
+
+/* challenges */
+#challenges{padding-top:20px}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.ch{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.ch .cq{padding:22px 24px;background:var(--paper2)}.ch .ca{padding:22px 24px;flex:1;display:flex;flex-direction:column}
+.ch .mono{font-size:11px;color:var(--muted);letter-spacing:.04em}.ch .ca .mono{color:var(--forest2)}
+.ch h3{font-size:18px;margin:6px 0 6px;line-height:1.3}.ch p{font-size:14px;color:var(--muted)}
+.ch .cr{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}.ch .cr b{color:var(--forest2);font-size:15px;margin-right:2px}
+@media(max-width:900px){.chs{grid-template-columns:1fr}}
+/* about */
+.ab{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:center}
+.abp{position:relative;width:260px;height:300px}.abp .proof-slot{position:absolute;inset:0;border-radius:22px;z-index:2}.abp .proof-slot.has img{height:300px;object-fit:cover}
+.abfb{width:260px;height:300px;border-radius:22px;background:var(--forest);color:var(--mint);display:flex;align-items:center;justify-content:center;font-family:"Instrument Serif",serif;font-size:90px}
+.ab .lead{margin-top:14px}.editonly{margin-top:14px;color:#b3261e;border:2px dashed #d64545;background:#fdeeee;padding:10px 12px;border-radius:10px;font-size:13px}
+@media(max-width:800px){.ab{grid-template-columns:1fr}.abp,.abfb{width:200px;height:230px}}
+/* story panel */
+.bst{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;margin-top:18px}
+.bst>div{border-radius:14px;padding:16px 18px;background:#fff;border:1px solid var(--line)}.bst h4{margin:0 0 8px!important;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.bst p,.bst li{font-size:14.5px;line-height:1.5}.bst ul{margin-left:18px}.bst .res{background:var(--forest);color:var(--paper);border-color:var(--forest)}.bst .res h4{color:var(--mint)}
+.bmore{margin-top:18px}.bmore summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--forest2)}
+@media(max-width:900px){.bst{grid-template-columns:1fr}}
 </style>
 <script>
 window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var fb=t.getAttribute("data-fb");if(fb&&t.src.indexOf(fb)<0){t.src=fb;return;}var c=t.closest(".mail,.gal button,.bfimg button");if(c)c.remove();},true);
@@ -245,7 +268,7 @@ window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="I
 <nav class="top"><div class="wrap">
   <a class="logo" href="#top">Zeeshan Alam</a>
   <div class="links">
-    <a href="#campaigns">Campaigns</a><a href="#results">Clients</a><a href="#bfcm">BFCM 2026</a><a href="#process">How I work</a><a href="#certs">Certifications</a>
+    <a href="#campaigns">Campaigns</a><a href="#results">Clients</a><a href="#challenges">Challenges</a><a href="#about">About</a><a href="#bfcm">BFCM 2026</a><a href="#process">How I work</a><a href="#certs">Certifications</a>
     <a class="btn dark" href="mailto:alam9763@gmail.com">Get in touch</a>
   </div>
 </div></nav>
@@ -286,8 +309,8 @@ window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="I
   <div class="grid">
     <div class="s reveal"><div class="n">7</div><div class="d">US DTC brands managed at the same time<small>Health, outdoor gear, gifts, home design, hobby, bedding, apparel</small></div></div>
     <div class="s reveal"><div class="n">105·9·22</div><div class="d">Campaigns, flow revamps and SMS<small>Oct to Nov 2026, across 7 brands</small></div></div>
-    <div class="s reveal"><div class="n">+60%</div><div class="d">Attributed revenue per day, Audicus<small>November vs September 2026</small></div></div>
-    <div class="s reveal"><div class="n">2.8x</div><div class="d">Welcome flow revenue per recipient<small>Compete Every Day, $0.26 to $0.74</small></div></div>
+    <div class="s reveal"><div class="n">$300K+</div><div class="d">Klaviyo-attributed revenue in one month, Audicus<small>November 2026: +60% per day vs September, +31% vs November 2025</small></div></div>
+    <div class="s reveal"><div class="n">$15K+</div><div class="d">From a single Black Friday email<small>Audicus, engaged day-1 tier, 11 orders</small></div></div>
   </div>
   <p class="note">All revenue figures on this site are Klaviyo-attributed: credit, not proof of incremental lift. Client results are RetainIQ team results on accounts where I'm the strategist, shared with permission.</p>
 </div></div>
@@ -312,6 +335,25 @@ window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="I
   <p class="lead reveal">Every account I run at RetainIQ. Hover a card, then click it for the full story: where it started, what we changed, the numbers and the proof.</p>
   <div class="clients" id="clients"></div>
   <p class="fine">Klaviyo-attributed revenue (last touch), read from each Klaviyo account. Months of different length are compared per day. Team results at RetainIQ on accounts where I am the strategist.</p>
+</div></section>
+
+<section id="challenges"><div class="wrap">
+  <span class="mono eyebrow">Challenges &amp; solutions</span>
+  <h2 class="title reveal">Problems I've <em>solved.</em></h2>
+  <div class="chs">
+    <article class="ch reveal"><div class="cq"><span class="mono">The challenge · Highland Tactical</span><h3>Bots were flooding the checkout flow</h3><p>Fake checkout profiles were getting thousands of recovery emails, and the deliverability score had dropped to 44 (Poor).</p></div>
+      <div class="ca"><span class="mono">How I solved it</span><h3>A bot segment and intent filters</h3><p>Built a "Checkout Bots" segment (started checkout, never viewed a product, never added to cart), excluded it everywhere, and added "viewed a product recently" to the flow.</p>
+      <div class="cr"><b>4,116 → 80</b> junk emails <b>44 → 70</b> deliverability <b>+99%</b> revenue</div></div></article>
+    <article class="ch reveal"><div class="cq"><span class="mono">The challenge · Audicus</span><h3>A big launch, a list full of fake engagement</h3><p>The Omni 3 launch and BFCM needed volume, but Apple Mail and bots made "engaged" lists look far bigger than they were.</p></div>
+      <div class="ca"><span class="mono">How I solved it</span><h3>Tiers built on real behaviour</h3><p>Engaged tiers used human clicks and site visits, not opens. Non-openers got a resend, SMS went only to verified clickers, and warm-up pools protected the inbox before BFCM.</p>
+      <div class="cr"><b>$15,379</b> one email <b>+60%</b> revenue per day <b>+31%</b> vs last November</div></div></article>
+    <article class="ch reveal"><div class="cq"><span class="mono">The challenge · Tortuga Forma</span><h3>An old cold list was hurting the inbox</h3><p>A 12,000-person non-buyer list was mailed in cold batches: no sales, rising bounces and a spam report.</p></div>
+      <div class="ca"><span class="mono">How I solved it</span><h3>Stop the batches, feed the welcome flow</h3><p>Stopped the cold sends, suppressed repeat bounces, and launched a two-step sign-up form with a clear first-order gift.</p>
+      <div class="cr"><b>1.43% → 0.21%</b> bounce <b>48 → 76</b> deliverability <b>3.8x</b> welcome revenue</div></div></article>
+    <article class="ch reveal"><div class="cq"><span class="mono">The challenge · Hear Your Story</span><h3>"Engaged" segments were built on opens</h3><p>Apple Mail opens almost every email, so the engaged lists were full of people who never read anything.</p></div>
+      <div class="ca"><span class="mono">How I solved it</span><h3>Engagement rebuilt on site activity</h3><p>New segments from site visits, product views, carts and checkouts. Every campaign now excludes the long-time unengaged and repeat bounces.</p>
+      <div class="cr"><b>2x</b> email revenue <b>11x</b> campaign revenue <b>44 → 61</b> deliverability</div></div></article>
+  </div>
 </div></section>
 
 <section id="voices" data-hide style="background:var(--paper2)"><div class="wrap">
@@ -343,6 +385,18 @@ window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="I
       <li><b>The Chess Store</b>The Black Friday early access sale became the account's <strong>#2 campaign</strong> of the last 90 days ($1,383.76).</li>
       <li><b>Guardrails</b>Bot-filtered engaged tiers, clicker and buyer exclusions between sends, a cold-tier holdout, and Postmaster monitoring with a kill switch.</li>
     </ul>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap ab">
+  <div class="abp"><div class="proof-slot ph-photo" data-file="me.webp" data-cap="Zeeshan Alam" data-need="Your photo: shoulders up, plain background, smiling"></div><div class="abfb">ZA</div></div>
+  <div>
+    <span class="mono eyebrow">About me</span>
+    <h2 class="title reveal">Not a straight line. <em>A useful one.</em></h2>
+    <p class="lead">I'm Zeeshan, based in Ranchi, India. Before email marketing, I handled UK billing for EDF Energy at TCS, worked on the Novartis account at Genpact, ran my own maths coaching centre for six years, and worked as a Fraud Investigator at HSBC Bank.</p>
+    <p class="lead">I moved into email marketing in April 2025 as a Content and Email Marketing Coordinator at eCom Email Marketer (EEM), co-founded by Jimmy Kim (CEO) and Chase Dimond, where I ran a 64,000+ subscriber newsletter. Today I'm a Marketing Strategist at RetainIQ, handling Klaviyo email and SMS for 7 US DTC brands.</p>
+    <p class="lead">Every job along the way taught me the same three things: check every detail, follow the process, and explain it simply. That's what I bring to Klaviyo today, whether it's a QA checklist before a send or a monthly report a founder can read in two minutes.</p>
+    <p class="editonly">Add one line about you outside work (hobby, family, cricket, travel...). This red line is only visible to you.</p>
   </div>
 </div></section>
 
@@ -477,16 +531,26 @@ const SLOTS=[["home","Klaviyo analytics: Home / business performance","Klaviyo H
 function slot(file,cap,need,cls){return `<div class="proof-slot ${cls||""}" data-file="${file}" data-cap="${cap}" data-need="${need}"></div>`;}
 /* Red placeholders show only when editing (file opened locally, or URL has ?edit). On the live site empty slots stay hidden. */
 const SHOW_EMPTY=location.protocol==="file:"||/edit/.test(location.search);
-function hydrate(root){if(!SHOW_EMPTY)root.querySelectorAll("[data-hide]").forEach(h=>h.style.display="none");root.querySelectorAll(".proof-slot:not(.done)").forEach(el=>{el.classList.add("done");const f=el.dataset.file,cap=el.dataset.cap;if(!SHOW_EMPTY)el.style.display="none";
+function hydrate(root){if(!SHOW_EMPTY){root.querySelectorAll("[data-hide]").forEach(h=>h.style.display="none");root.querySelectorAll(".editonly").forEach(h=>h.style.display="none");}root.querySelectorAll(".proof-slot:not(.done)").forEach(el=>{el.classList.add("done");const f=el.dataset.file,cap=el.dataset.cap;if(!SHOW_EMPTY)el.style.display="none";
   el.innerHTML=`<b>Add: ${cap}</b><span>${el.dataset.need}</span><code>${f}</code>`;
   const tries=[f,f.replace(/\.webp$/,".png"),f.replace(/\.webp$/,".jpg")];let ti=0;const im=new Image();im.onerror=()=>{if(++ti<tries.length)im.src=tries[ti];};im.onload=()=>{const f=tries[ti];el.style.display="";const h=el.closest("[data-hide]");if(h)h.style.display="";el.classList.add("has");el.innerHTML=`<button data-lb="${f}" data-cap="${cap}"><img src="${f}" alt="${cap}"></button>`;};im.src=f;});}
 document.getElementById("clients").innerHTML=BR.map(b=>`<button class="cl reveal" data-brand="${b.id}"><span class="clin"><span class="cat mono">${b.cat}</span><span class="bn">${b.name}</span><span class="k">${b.big}</span><span class="d">${b.bigd}</span><span class="mk">${b.kpis.map(k=>`<span><b>${k[0]}</b> ${k[1]}</span>`).join("")}</span></span><span class="go">Scroll for more · click to open →</span></button>`).join("")+`<div class="cl note"><span class="cat mono">How to read</span><p>All revenue is Klaviyo-attributed. I judge every account on clicks, orders, revenue per recipient and deliverability, not on open rate alone.</p></div>`;
+const RES={au:"Attributed revenue rose from $188K in September to $300.7K in November (+60% per day), and email + SMS reached 41.1% of store revenue. November beat November 2025 by 31% with 74% fewer sends.",
+ht:"Attributed revenue nearly doubled in October (+99%), flow revenue rose 192%, and deliverability climbed from 44 (Poor) to 70 (Fair).",
+tf:"Welcome flow revenue grew 3.8x, bounce fell from 1.43% to 0.21%, and deliverability went from 48 (Poor) to 76 (Good), while sending 17% fewer emails.",
+hys:"Email revenue doubled (+102%), campaign revenue grew 11x, the browse flow went from $0 to $202 a month and new subscribers rose 124%.",
+bg:"Campaign revenue grew 224% in October and attributed revenue 22.6%, with open rate up to 44.6% and bounce down 91% after the bot clean-up.",
+ced:"Welcome revenue per subscriber went from $0.26 to $0.74 (2.8x), checkout recovery per recipient rose 2.5x, and VIP early access clicked at 9.46%.",
+cs:"Klaviyo now drives 16.8% of store revenue: $63.5K in 90 days, +36% vs last year, with flows carrying 83% of it."};
 function openBrand(id){const b=BR.find(x=>x.id===id);if(!b)return;const d=document.getElementById("bm");
   d.querySelector(".bmw").innerHTML=`<span class="mono eyebrow">${b.cat} · RetainIQ · Sep to Nov 2026</span>
   <h2>${b.name} <span class="bbig">${b.big}</span></h2><p class="bsub">${b.bigd}. My role: strategist (calendar, segments, flows, QA, reporting).</p>
-  <div class="bk">${b.kpis.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
-  <div class="b2"><div><h4>Starting point</h4><p>${b.start}</p></div><div><h4>What we changed</h4><ul>${b.did.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
-  <h4>Best results</h4><div class="bb">${b.best.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>
+  <div class="bk">${b.kpis.slice(0,3).map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
+  <div class="bst"><div><h4>The problem</h4><p>${b.start}</p></div><div><h4>What I did</h4><ul>${b.did.slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="res"><h4>The result</h4><p>${RES[b.id]||""}</p></div></div>
+  <details class="bmore"><summary>All numbers, every change and the best sends →</summary>
+  <div class="bk">${b.kpis.slice(3).map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
+  <h4>Everything we changed</h4><ul class="bfull">${b.did.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <h4>Best results</h4><div class="bb">${b.best.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div></details>
   <div data-hide><h4>Proof</h4><div class="bp">${SLOTS.map(s=>slot(`${b.id}-${s[0]}.webp`,`${b.name} · ${s[1]}`,s[2]==="FLOW"?b.flow+": Klaviyo flow canvas screenshot":s[2])).join("")}</div>
   ${slot(`${b.id}-testimonial.webp`,`${b.name} · client appreciation`,"Client message (WhatsApp, Slack or email): screenshot with names and numbers blurred","wide")}</div>`;
   hydrate(d);d.showModal();d.querySelector(".bmw").scrollTop=0;}
