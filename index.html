@@ -258,6 +258,15 @@ dialog.bm{width:70vw;height:70vh;max-width:none;max-height:none;margin:auto}
 .bst p,.bst li{font-size:14.5px;line-height:1.5}.bst ul{margin-left:18px}.bst .res{background:var(--forest);color:var(--paper);border-color:var(--forest)}.bst .res h4{color:var(--mint)}
 .bmore{margin-top:18px}.bmore summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--forest2)}
 @media(max-width:900px){.bst{grid-template-columns:1fr}}
+
+/* logo marquee + thin brand banner */
+.brands .blh{text-align:center;font-family:"Instrument Serif",serif;font-size:30px;margin:-4px 0 14px}
+.marq .lg{padding:0 46px;display:flex;align-items:center;font-family:"Instrument Serif",serif;font-size:30px;white-space:nowrap}.marq .lg::after{display:none}
+.marq .lg img{height:40px;width:auto;max-width:210px;opacity:.82;display:block}.marq .lg img.rnd{height:58px}.marq .lg img.blk{filter:brightness(0)}
+.bban{height:64px;margin:-34px -40px 20px;background-size:cover;background-position:center 38%;position:relative;border-radius:22px 22px 0 0}
+.bban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,243,236,0) 30%,var(--paper) 100%);border-radius:inherit}
+.bban.plain{background:linear-gradient(90deg,var(--forest),var(--forest2))}
+@media(max-width:900px){.bban{margin:-26px -20px 16px}}
 </style>
 <script>
 window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var fb=t.getAttribute("data-fb");if(fb&&t.src.indexOf(fb)<0){t.src=fb;return;}var c=t.closest(".mail,.gal button,.bfimg button");if(c)c.remove();},true);
@@ -298,10 +307,11 @@ window.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="I
 </div></header>
 
 <div class="brands">
-  <div class="mono label">Brands I run email and SMS for at RetainIQ</div>
+  <div class="mono label">Clients</div>
+  <div class="blh">Brands I've worked with.</div>
   <div class="marq" aria-label="Audicus, Highland Tactical, Hear Your Story, Tortuga Forma, The Chess Store, Bargoose Home Textiles, Compete Every Day">
-    <span>Audicus</span><span>Highland Tactical</span><span>Hear Your Story</span><span>Tortuga Forma</span><span>The Chess Store</span><span>Bargoose Home Textiles</span><span>Compete Every Day</span>
-    <span>Audicus</span><span>Highland Tactical</span><span>Hear Your Story</span><span>Tortuga Forma</span><span>The Chess Store</span><span>Bargoose Home Textiles</span><span>Compete Every Day</span>
+    <span class="lg"><img class="" src="logo-au.svg" alt="Audicus" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="" src="logo-ht.png" alt="Highland Tactical" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="rnd" src="logo-hys.png" alt="Hear Your Story" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="" src="logo-tf.png" alt="Tortuga Forma" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="rnd" src="logo-cs.png" alt="The Chess Store" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="rnd" src="logo-bg.png" alt="Bargoose Home Textiles" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="blk rnd" src="https://www.competeeveryday.com/cdn/shop/files/Classic-bk_4cb61bf1-b63c-40a7-87fd-2edefdc32ea4.png?v=1745290331&width=190" alt="Compete Every Day" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span>
+    <span class="lg"><img class="" src="logo-au.svg" alt="Audicus" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="" src="logo-ht.png" alt="Highland Tactical" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="rnd" src="logo-hys.png" alt="Hear Your Story" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="" src="logo-tf.png" alt="Tortuga Forma" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="rnd" src="logo-cs.png" alt="The Chess Store" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="rnd" src="logo-bg.png" alt="Bargoose Home Textiles" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span><span class="lg"><img class="blk rnd" src="https://www.competeeveryday.com/cdn/shop/files/Classic-bk_4cb61bf1-b63c-40a7-87fd-2edefdc32ea4.png?v=1745290331&width=190" alt="Compete Every Day" loading="lazy" onerror="this.parentNode.textContent=this.alt"></span>
   </div>
 </div>
 
@@ -542,8 +552,9 @@ hys:"Email revenue doubled (+102%), campaign revenue grew 11x, the browse flow w
 bg:"Campaign revenue grew 224% in October and attributed revenue 22.6%, with open rate up to 44.6% and bounce down 91% after the bot clean-up.",
 ced:"Welcome revenue per subscriber went from $0.26 to $0.74 (2.8x), checkout recovery per recipient rose 2.5x, and VIP early access clicked at 9.46%.",
 cs:"Klaviyo now drives 16.8% of store revenue: $63.5K in 90 days, +36% vs last year, with flows carrying 83% of it."};
+const BAN={au:"au-whats-in-box.webp",ht:"ht-fall.webp",tf:"tf-plates.webp",hys:"hys-grandparents.webp",bg:"bg-nov16.webp",cs:"cs-10oct.webp"};
 function openBrand(id){const b=BR.find(x=>x.id===id);if(!b)return;const d=document.getElementById("bm");
-  d.querySelector(".bmw").innerHTML=`<span class="mono eyebrow">${b.cat} · RetainIQ · Sep to Nov 2026</span>
+  d.querySelector(".bmw").innerHTML=`${BAN[b.id]?`<div class="bban" style="background-image:url('${BAN[b.id]}')"></div>`:`<div class="bban plain"></div>`}<span class="mono eyebrow">${b.cat} · RetainIQ · Sep to Nov 2026</span>
   <h2>${b.name} <span class="bbig">${b.big}</span></h2><p class="bsub">${b.bigd}. My role: strategist (calendar, segments, flows, QA, reporting).</p>
   <div class="bk">${b.kpis.slice(0,3).map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
   <div class="bst"><div><h4>The problem</h4><p>${b.start}</p></div><div><h4>What I did</h4><ul>${b.did.slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="res"><h4>The result</h4><p>${RES[b.id]||""}</p></div></div>
